@@ -4,8 +4,8 @@ import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Modèle Next.js",
-  description: "Point de départ des projets Next.js : à remplacer par l’objet du projet.",
+  title: "Essai Postgres",
+  description: "Un carnet de notes gardées dans une base Postgres, pour essayer le pipeline sur une vraie base.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

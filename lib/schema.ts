@@ -1,11 +1,9 @@
-// The database schema: one exported pgTable per table, with its columns, keys and
-// indexes. After every change, npm run db:generate writes the migration in drizzle/,
-// to commit with the change (see Storage in AGENTS.md). For instance:
-//
-//   import { integer, pgTable, text } from "drizzle-orm/pg-core";
-//
-//   export const notes = pgTable("notes", {
-//     id: integer().primaryKey().generatedAlwaysAsIdentity(),
-//     text: text().notNull(),
-//   });
-export {};
+import { integer, pgTable, text, timestamp } from "drizzle-orm/pg-core";
+
+// The notes of the home page: the text as typed, without its surrounding spaces
+// (lib/notes/ trims it before writing), and the instant it was written.
+export const notes = pgTable("notes", {
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+  text: text().notNull(),
+  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+});
